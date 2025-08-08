@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Interativo - Proposta de Ferramentas SDR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            margin-left: auto;
+            margin-right: auto;
+            aspect-ratio: 1/1;
+            max-height: 400px;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-button[aria-expanded="true"] + .accordion-content {
+            max-height: 500px;
+            transition: max-height 0.5s ease-in;
+        }
+        .accordion-button .icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-button[aria-expanded="true"] .icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+
+        <header class="text-center mb-12">
+            <div class="mb-6">
+                <h2 class="text-4xl text-slate-800"><span class="font-bold">Func</span><span class="font-normal">Cloud</span></h2>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Proposta de Ferramentas para Estruturação da Área SDR</h1>
+            <p class="mt-2 text-lg text-slate-600">Um painel interativo para análise de investimento e benefícios.</p>
+        </header>
+
+        <main>
+            <section id="summary" class="mb-12 bg-white p-8 rounded-2xl shadow-lg border border-slate-200">
+                <h2 class="text-2xl font-bold text-center text-slate-900 mb-2">Resumo do Investimento</h2>
+                <p class="text-center text-slate-600 mb-8">O gráfico abaixo detalha a distribuição do custo mensal entre as ferramentas propostas. Passe o mouse sobre as seções para ver os valores individuais.</p>
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-8">
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <p class="text-lg text-slate-600">Custo Total Mensal Estimado:</p>
+                        <p class="text-5xl font-bold text-indigo-600 my-2">~ R$ 940,00</p>
+                        <p class="text-slate-500">Este investimento estratégico equipa a equipe com a tecnologia necessária para operar de forma moderna, escalável e mensurável.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tools" class="mb-12">
+                <h2 class="text-2xl font-bold text-center text-slate-900 mb-2">Detalhamento das Ferramentas</h2>
+                <p class="text-center text-slate-600 mb-8 max-w-3xl mx-auto">Explore cada ferramenta para entender sua função principal, o valor que agrega ao processo de SDR e como ela resolve desafios específicos da nossa operação.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">LinkedIn Sales Navigator</h3>
+                        <p class="text-indigo-600 font-semibold mb-4">Prospecção e Qualificação de Leads</p>
+                        <p class="text-slate-600 mb-6 flex-grow">A ferramenta de prospecção B2B mais importante do mercado, essencial para encontrar e qualificar os decisores certos com precisão.</p>
+                        <div class="space-y-2" id="accordion-linkedin"></div>
+                        <div class="mt-auto pt-6 text-right">
+                           <span class="text-2xl font-bold text-slate-800">~ R$ 490,00</span>
+                           <span class="text-slate-500">/mês</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Apollo.io</h3>
+                        <p class="text-indigo-600 font-semibold mb-4">Engajamento e Automação</p>
+                        <p class="text-slate-600 mb-6 flex-grow">Plataforma que centraliza e automatiza a prospecção, funcionando como a base para acompanhamento e gestão de todos os contatos.</p>
+                        <div class="space-y-2" id="accordion-apollo"></div>
+                         <div class="mt-auto pt-6 text-right">
+                           <span class="text-2xl font-bold text-slate-800">~ R$ 295,00</span>
+                           <span class="text-slate-500">/mês</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Canva Pro</h3>
+                        <p class="text-indigo-600 font-semibold mb-4">Criação de Materiais de Marketing</p>
+                        <p class="text-slate-600 mb-6 flex-grow">Ferramenta de design para criar materiais de autoridade (e-books, artigos, posts) que fortalecem a credibilidade da empresa.</p>
+                        <div class="space-y-2" id="accordion-canva"></div>
+                         <div class="mt-auto pt-6 text-right">
+                           <span class="text-2xl font-bold text-slate-800">~ R$ 55,00</span>
+                           <span class="text-slate-500">/mês</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Pipedrive</h3>
+                        <p class="text-indigo-600 font-semibold mb-4">Gestão de Pipeline e CRM</p>
+                        <p class="text-slate-600 mb-6 flex-grow">Um CRM focado em vendas para visualizar seu pipeline, gerenciar leads e automatizar o processo de acompanhamento.</p>
+                        <div class="space-y-2" id="accordion-pipedrive"></div>
+                         <div class="mt-auto pt-6 text-right">
+                           <span class="text-2xl font-bold text-slate-800">~ R$ 100,00</span>
+                           <span class="text-slate-500">/mês</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conclusion" class="mt-16 text-center bg-indigo-600 text-white rounded-2xl p-10">
+                <h2 class="text-2xl font-bold mb-4">Recomendação Final</h2>
+                <p class="max-w-4xl mx-auto text-indigo-50">Com este conjunto de ferramentas, o Matheus poderá focar seu tempo na personalização das abordagens e na execução das conversas de qualificação, que é onde ele gera mais valor. Isso nos permitirá atingir o objetivo principal de gerar leads qualificados e agendar reuniões de diagnóstico de forma muito mais eficaz. Sugere-se a contratação imediata para iniciar a estruturação dos processos com as ferramentas adequadas.</p>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 pt-8 border-t border-slate-200">
+            <p class="text-slate-500">Relatório preparado por Miguel, Assistente de TI | 04 de agosto de 2025</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toolData = {
+                labels: ['LinkedIn Sales Navigator', 'Apollo.io', 'Canva Pro', 'Pipedrive'],
+                costs: [490, 295, 55, 100],
+            };
+
+            const benefits = {
+                linkedin: [
+                    { title: "Identificação do Público-Alvo", content: "Permite buscas avançadas com mais de 40 filtros (cargo, setor, tamanho da empresa, etc.), garantindo que o Matheus encontre os decisores certos (CEOs, Diretores de TI) com muito mais precisão." },
+                    { title: "Qualificação de Contatos", content: "Oferece informações detalhadas sobre as empresas e os perfis, ajudando a personalizar a abordagem, como mencionado na pauta." },
+                    { title: "Gestão de Contatos", content: "Permite criar listas de leads e contas, facilitando o acompanhamento de quem já foi ou será contatado, resolvendo a necessidade de implantar uma gestão de contatos no LinkedIn." },
+                    { title: "Escala de Prospecção", content: "Remove as limitações de busca do LinkedIn gratuito, permitindo um volume de prospecção consistente." }
+                ],
+                apollo: [
+                    { title: "Automação do Fluxo de E-mails", content: "Permite criar e automatizar a cadência de contatos que definimos (Dia 1, Dia 3, Dia 7). O sistema gerencia os envios e pausas automaticamente." },
+                    { title: "Centralização da Base de Dados", content: "Todos os contatos ficam organizados na plataforma com histórico completo, eliminando a necessidade de planilhas complexas." },
+                    { title: "Integração com LinkedIn", content: "Permite adicionar tarefas de conexão e envio de mensagens no LinkedIn dentro da mesma cadência de e-mails, unificando a estratégia." },
+                    { title: "Métricas de Desempenho", content: "Saberemos qual variação de e-mail funciona melhor, pois a ferramenta mede taxas de abertura e resposta, ajudando a melhorar a conversão." }
+                ],
+                canva: [
+                    { title: "Agilidade e Profissionalismo", content: "Permite que a equipe crie materiais com aparência profissional de forma rápida, sem depender de um designer gráfico." },
+                    { title: "Consistência de Marca", content: "Facilita a criação de posts, e-books e outros materiais seguindo a identidade visual da FuncCloud." },
+                    { title: "Suporte à Estratégia de Conteúdo", content: "É a ferramenta ideal para produzir os 'diagnósticos gratuitos', 'guias' e outros CTAs que usaremos para atrair leads." }
+                ],
+                pipedrive: [
+                    { title: "Gestão Visual do Pipeline", content: "Permite visualizar todas as etapas do processo de vendas, identificando gargalos e oportunidades de forma clara e intuitiva." },
+                    { title: "Centralização das Atividades", content: "Registra todo o histórico de interações (e-mails, ligações, reuniões) com os leads, garantindo que nenhuma informação seja perdida." },
+                    { title: "Automação de Tarefas", content: "Automatiza o agendamento de follow-ups e outras tarefas repetitivas, liberando tempo para o SDR focar na prospecção." },
+                    { title: "Relatórios de Desempenho", content: "Fornece métricas essenciais sobre as atividades de vendas, taxas de conversão e previsão de receitas." }
+                ]
+            };
+
+            const createAccordionItem = (item) => {
+                const fragment = document.createDocumentFragment();
+                const container = document.createElement('div');
+                container.className = 'border border-slate-200 rounded-lg';
+
+                const button = document.createElement('button');
+                button.className = 'accordion-button w-full flex justify-between items-center text-left p-3 bg-slate-100 hover:bg-slate-200 transition-colors duration-200';
+                button.setAttribute('aria-expanded', 'false');
+                button.innerHTML = `
+                    <span class="font-semibold text-sm text-slate-700">${item.title}</span>
+                    <span class="icon text-indigo-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
+                        </svg>
+                    </span>
+                `;
+
+                const content = document.createElement('div');
+                content.className = 'accordion-content';
+                content.innerHTML = `<p class="p-3 text-sm text-slate-600">${item.content}</p>`;
+                
+                container.appendChild(button);
+                container.appendChild(content);
+                fragment.appendChild(container);
+                return fragment;
+            };
+            
+            const renderAccordions = () => {
+                const linkedinContainer = document.getElementById('accordion-linkedin');
+                benefits.linkedin.forEach(item => linkedinContainer.appendChild(createAccordionItem(item)));
+
+                const apolloContainer = document.getElementById('accordion-apollo');
+                benefits.apollo.forEach(item => apolloContainer.appendChild(createAccordionItem(item)));
+
+                const canvaContainer = document.getElementById('accordion-canva');
+                benefits.canva.forEach(item => canvaContainer.appendChild(createAccordionItem(item)));
+                
+                const pipedriveContainer = document.getElementById('accordion-pipedrive');
+                benefits.pipedrive.forEach(item => pipedriveContainer.appendChild(createAccordionItem(item)));
+            };
+
+            const setupAccordionListeners = () => {
+                document.querySelectorAll('.accordion-button').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                        button.setAttribute('aria-expanded', !isExpanded);
+                    });
+                });
+            };
+
+            const ctx = document.getElementById('costChart').getContext('2d');
+            const costChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: toolData.labels,
+                    datasets: [{
+                        label: 'Custo Mensal',
+                        data: toolData.costs,
+                        backgroundColor: [
+                            'rgb(79, 70, 229)',    // indigo-600
+                            'rgb(67, 56, 202)',    // indigo-700
+                            'rgb(129, 140, 248)',  // indigo-400
+                            'rgb(99, 102, 241)'    // indigo-500
+                        ],
+                        borderColor: '#ffffff',
+                        borderWidth: 4,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14,
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            },
+                            bodyFont: {
+                                size: 14,
+                                family: "'Inter', sans-serif"
+                            },
+                            titleFont: {
+                                size: 16,
+                                family: "'Inter', sans-serif"
+                            },
+                            backgroundColor: '#1f2937',
+                            padding: 12,
+                            cornerRadius: 8,
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            renderAccordions();
+            setupAccordionListeners();
+        });
+    </script>
+
+</body>
+</html>
